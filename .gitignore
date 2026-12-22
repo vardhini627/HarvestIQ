@@ -2,3 +2,14 @@ venv/
 __pycache__/
 *.pyc
 .env
+# Client data - never upload raw files
+*.csv
+*.xlsx
+*.xls
+
+# Local data folders
+data/
+raw_data/
+processed_data/
+
+design_backup_before_qtl_update.md
