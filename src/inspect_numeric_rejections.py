@@ -1,0 +1,24 @@
+import duckdb
+
+connection = duckdb.connect()
+
+query = """
+SELECT
+    TYPE,
+    COUNT(*) AS records,
+    MIN(TRY_CAST(TRIM(REJECT_KG) AS DOUBLE)) AS minimum_value,
+    MAX(TRY_CAST(TRIM(REJECT_KG) AS DOUBLE)) AS maximum_value,
+    AVG(TRY_CAST(TRIM(REJECT_KG) AS DOUBLE)) AS average_value
+FROM read_parquet('processed_data/transactions_clean.parquet')
+WHERE REJECT_KG IS NOT NULL
+  AND TRIM(REJECT_KG) <> ''
+  AND NOT CONTAINS(TRIM(REJECT_KG), '%')
+  AND TRY_CAST(TRIM(REJECT_KG) AS DOUBLE) IS NOT NULL
+GROUP BY TYPE
+ORDER BY TYPE
+"""
+
+for row in connection.execute(query).fetchall():
+    print(row)
+
+connection.close()
