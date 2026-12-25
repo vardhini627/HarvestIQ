@@ -197,3 +197,57 @@ PAY\_DATE validation identified 287 missing values and 35 payment-before-transac
 
 
 The original source data remains unchanged. All identified issues are documented for further review.
+
+## 9. Quantity Standardisation
+
+The standard quantity unit for cleaned transaction data is Quintal (Qtl), as specified in BRD Requirement R5.
+
+The twelve monthly source files contained three quantity units: Qtl, Kg and Cartons.
+
+The following conversion rules were applied:
+
+- Qtl to Qtl: QTY multiplied by 1
+- Kg to Qtl: QTY / 100
+- Cartons to Qtl: QTY multiplied by 13 / 100 (one carton = 13 kg)
+
+Validation results:
+
+- Total transaction rows: 3,691
+- Invalid quantity conversions: 0
+- Standardised output column: QTY_QTL
+- Original source unit retained separately as SOURCE_UNIT.
+- Original source files were not modified.
+
+All cleaned transaction quantities are standardised to Qtl.
+
+## 10. Farmer Anonymisation and Privacy Checks
+
+Farmer procurement records were processed separately from the general transaction dataset.
+
+An anonymised output was generated with the following columns:
+
+- TXN_DATE
+- TYPE
+- FARMER_ID
+- QTY_QTL
+
+Validation results:
+
+- Procurement records: 3,009
+- Unambiguous farmer mappings: 23
+- Generated farmer identifiers: F001 to F023
+- Records requiring further mapping review: 2,848
+- Invalid farmer identifiers: 0
+- Direct personal identifier columns in the anonymised output: None.
+
+Records with ambiguous mappings were retained as Needs Review rather than being assigned to an unverified farmer.
+
+Privacy checks:
+
+- No direct farmer identity columns were found in the inspected cleaned Parquet schema.
+- Exact-value searches identified only general project-location and Raver APMC references in the design documents, not evidence of individual farmer village exposure.
+- Raw client files and processed outputs are excluded from Git tracking.
+- Git tracking verification confirmed that raw and processed data files are not committed to the repository.
+- The privacy scan covered selected text-based file types. It was not a complete content scan of every binary file or every possible indirect identifier.
+
+Original client data remains unchanged. Farmer-level data must continue to be handled as confidential information. Unresolved mappings require authorised client clarification before member-wise reporting.
