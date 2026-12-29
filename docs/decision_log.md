@@ -116,3 +116,37 @@ Action:
 
 - D01: Raver APMC is primary; Jalgaon is used only when Raver data is unavailable for the relevant date.
 - D02: Rejection values up to and including 20 are percentages; values above 20 are kilograms.
+
+### Revised AGM Scenario and Clarifications – 29 December 2026
+
+- This section records the latest proposed response to the client's follow-up.
+- If both the complete official member master and required APMC data are received and validated on January 21, 2027, the proposed AGM statement delivery date is February 2, 2027.
+- This is seven working days after validation, excluding January 26, 2027.
+- Compared with the January 20 scenario (February 1 delivery), this is one calendar day later.
+- If either input is validated later, the delivery date must be recalculated as seven working days after both inputs are validated.
+- January 12, 2027 release remains unchanged.
+
+### A04 – Explicit Proposed Treatment
+
+- Proposed treatment: Apply Rs 3/kg handling cost only to rejected export fruit quantity, not to all pack-house quantity.
+- Deduct it once from the rejected fruit's same-day Local B price valuation.
+- The current SQL transaction-cleaning pipeline does not apply this deduction.
+- No Rs 3/kg deduction has been applied elsewhere in the current cleaning pipeline.
+- This interpretation remains unconfirmed by the client.
+
+### Party-Code Multiple-Name Count – Explicit Breakdown
+
+- 20 party codes are associated with multiple distinct names.
+- 189 procurement records are associated with these codes and remain Needs Review.
+- 174 of these records also have reverse ambiguity (one name linked to multiple codes).
+- 15 records have only the multiple-names-for-one-code issue.
+- The 2,535 name-only ambiguity records are a separate category and are not included in the 189 records.
+- No ambiguous records will be merged or assigned farmer IDs without verification against the official member master.
+
+### A01–A03 – Confirmation Still Required
+
+- A01: Confirm or reject the proposed rate interpretation and BRD conversion rules.
+- A02: Confirm or reject preserving original payment dates and flagging missing or payment-before-transaction dates without automatic correction.
+- A03: Confirm or reject assigning anonymised IDs only to verified one-to-one party-code/name mappings.
+
+These remain open assumptions until the client confirms them in writing.
