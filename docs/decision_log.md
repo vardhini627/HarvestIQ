@@ -35,7 +35,7 @@ Current project figures:
 * 23 safe mappings identified.
 * 2,848 records marked Needs Review.
 
-These figures must be revalidated against the latest source and mapping outputs before final client confirmation.
+These figures were verified against the source and anonymisation outputs on 29 December 2026. See Section 6 for the reconciled breakdown.
 
 ## 4\. AGM Statement Delivery
 
