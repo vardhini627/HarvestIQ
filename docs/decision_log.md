@@ -82,3 +82,37 @@ Action:
 * Do not automatically merge or assign farmer IDs to ambiguous records.
 * Reconcile against the official member master when received.
 * Record each verified correction and its evidence.
+
+## 7. Client Clarification – 29 December 2026
+
+### AGM Delivery Commitment Scenario
+
+- January 12, 2027 release remains unchanged.
+- AGM statement is a separate deliverable.
+- If both the complete official member master and required APMC data are received and validated by January 20, 2027, the proposed delivery commitment is February 1, 2027.
+- This allows seven working days after validation, excluding the January 26 public holiday.
+- If validation occurs later, the delivery date will move accordingly, based on seven working days after both inputs are validated.
+- This is a conditional scenario, not an unconditional calendar commitment.
+
+### Open Assumptions – Client Confirmation Required
+
+- A01 – Rate normalisation: Below 50 as Rs/kg; 50–600 as Rs/13 kg carton; above 600 as Rs/Qtl, following BRD conversions.
+- A02 – Payment dates: Preserve original dates; flag missing dates and payment-before-transaction records; do not automatically correct them.
+- A03 – Party-code mapping: Assign anonymised farmer IDs only to verified one-to-one mappings. Keep ambiguous or missing mappings as Needs Review until checked against the official member master.
+- A04 – Pack-house handling cost: Proposed interpretation is to apply Rs 3/kg only to rejected export fruit and deduct it once from the same-day Local B price valuation. Client confirmation is still required on whether the cost applies only to rejected export fruit or to all pack-house quantity, and whether it is deducted elsewhere.
+- Current SQL cleaning pipeline does not apply the Rs 3/kg handling-cost deduction.
+
+### Multiple-Name Party-Code Review
+
+- Party codes associated with multiple distinct names: 20.
+- Procurement records associated with these codes: 189.
+- Of these, 174 records also have the reverse ambiguity (one name linked to multiple codes).
+- 15 records have the multiple-names-for-one-code issue only.
+- All 189 affected records remain Needs Review.
+- No automatic merging, deletion, or farmer-ID assignment will be performed for these records.
+- Reconciliation requires the official member master.
+
+### Confirmed Client Decisions
+
+- D01: Raver APMC is primary; Jalgaon is used only when Raver data is unavailable for the relevant date.
+- D02: Rejection values up to and including 20 are percentages; values above 20 are kilograms.
