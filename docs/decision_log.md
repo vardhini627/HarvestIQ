@@ -150,3 +150,11 @@ Action:
 - A03: Confirm or reject assigning anonymised IDs only to verified one-to-one party-code/name mappings.
 
 These remain open assumptions until the client confirms them in writing.
+
+### Additional AGM Delivery Scenario – 22 January 2027
+
+- If both the complete official member master and required APMC data are received and validated on January 22, 2027, the proposed AGM statement delivery date is February 3, 2027.
+- This allows seven working days after validation, excluding January 26, 2027.
+- Compared with the January 20 validation scenario (February 1 delivery), this is two calendar days later.
+- The actual delivery date will be calculated as seven working days after both required inputs are received and validated.
+- This is a conditional delivery commitment, not an unconditional date.
