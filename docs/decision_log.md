@@ -158,3 +158,37 @@ These remain open assumptions until the client confirms them in writing.
 - Compared with the January 20 validation scenario (February 1 delivery), this is two calendar days later.
 - The actual delivery date will be calculated as seven working days after both required inputs are received and validated.
 - This is a conditional delivery commitment, not an unconditional date.
+
+### Latest Client Follow-up – 29 December 2026, 9:05 PM
+
+#### AGM Delivery – Later Arrival Scenario
+
+- If both the complete official member master and required APMC data are received and validated on January 27, 2027, the proposed delivery commitment is February 5, 2027.
+- This allows seven working days after validation, excluding January 26, 2027.
+- Compared with the January 22 scenario (February 3 delivery), this is two calendar days later.
+- The actual delivery date will be calculated as seven working days after both required inputs are received and validated.
+- January 12 release remains unchanged.
+
+#### A04 – Explicit Project-Side Proposed Decision
+
+- Proposed treatment: Rs 3/kg applies only to rejected export fruit quantity, not to all pack-house quantity.
+- Deduct the cost once from the rejected fruit's same-day Local B price valuation.
+- The Rs 3/kg deduction is not implemented in the current SQL cleaning pipeline.
+- No margin calculation implementing this deduction was identified in the current source code. Therefore, whether it has been deducted elsewhere cannot yet be confirmed.
+- This remains subject to written client approval.
+
+#### Party-Code Multiple-Name Count – Direct Answer
+
+- 20 party codes are associated with multiple distinct names.
+- Exactly 189 procurement records associated with these 20 codes are marked Needs Review for the multiple-names-for-one-code issue.
+- Of these, 174 records also have reverse ambiguity.
+- 15 records have only the multiple-names-for-one-code issue.
+- The separate name-only ambiguity category contains 2,535 records and is not included in the 189-record count.
+
+#### A01–A03 – Client Decisions Requested
+
+- A01: Confirm or reject the proposed rate interpretation and BRD conversion rules.
+- A02: Confirm or reject preserving original payment dates and flagging missing or payment-before-transaction dates without automatic correction.
+- A03: Confirm or reject assigning anonymised IDs only to verified one-to-one party-code/name mappings.
+
+A01-A03 remain pending client decisions. The A04 proposed treatment remains pending written client approval. No unapproved assumption will be treated as a confirmed business rule.
