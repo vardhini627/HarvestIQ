@@ -1,5 +1,6 @@
 
 from pathlib import Path
+from datetime import datetime
 import pandas as pd
 import duckdb
 
@@ -22,7 +23,8 @@ SAFE_COLUMNS = [
     "TXN_NO", "TXN_DATE", "TYPE", "VARIETY", "GRADE",
     "SOURCE_QTY", "SOURCE_UNIT", "QTY_QTL",
     "RATE", "AMOUNT", "MARKET", "PAY_DATE",
-    "REJECT_KG", "CONTAINER", "SOURCE_FILE"
+    "PAY_DATE_PARSED", "REJECT_KG", "CONTAINER",
+    "SOURCE_FILE"
 ]
 
 
@@ -54,6 +56,40 @@ def parse_transaction_dates(series):
     )
 
     return result
+
+
+def parse_payment_dates(series):
+    formats = [
+        "%Y-%m-%d",
+        "%d-%m-%Y",
+        "%d/%m/%Y",
+        "%d/%m/%y",
+        "%d-%m-%y",
+        "%d-%b-%y",
+        "%d-%b-%Y",
+    ]
+
+    def parse_one(value):
+        if pd.isna(value):
+            return pd.NaT
+
+        value = str(value).strip()
+
+        if not value:
+            return pd.NaT
+
+        for fmt in formats:
+            try:
+                return datetime.strptime(value, fmt)
+            except ValueError:
+                continue
+
+        return pd.NaT
+
+    return pd.to_datetime(
+        series.map(parse_one),
+        errors="coerce"
+    )
 
 
 def main():
@@ -113,6 +149,8 @@ def main():
                 f"{file.name}: Invalid transaction dates."
             )
 
+        payment_dates = parse_payment_dates(df["PAY_DATE"])
+
         qty_qtl = qty.copy()
         qty_qtl.loc[unit == "kg"] /= 100
         qty_qtl.loc[unit == "cartons"] *= 13 / 100
@@ -130,6 +168,7 @@ def main():
             "AMOUNT": df["AMOUNT"].str.strip(),
             "MARKET": df["MARKET"].str.strip(),
             "PAY_DATE": df["PAY_DATE"].str.strip(),
+            "PAY_DATE_PARSED": payment_dates,
             "REJECT_KG": df["REJECT_KG"].str.strip(),
             "CONTAINER": df["CONTAINER"].str.strip(),
             "SOURCE_FILE": file.name
@@ -174,6 +213,14 @@ def main():
     if parquet_rows != total_rows:
         raise ValueError("Parquet row count verification failed.")
 
+    source_missing = data["PAY_DATE"].isna().sum() + (
+        data["PAY_DATE"].fillna("").str.strip().eq("").sum()
+    )
+
+    parse_failed = (
+        data["PAY_DATE_PARSED"].isna().sum() - source_missing
+    )
+
     print("\nHARVESTIQ PARQUET CREATION REPORT")
     print("=" * 48)
     print("Monthly files processed:", len(files))
@@ -181,6 +228,10 @@ def main():
     print("Parquet records:", parquet_rows)
     print("Row count verification: PASS")
     print("Parquet columns:", len(parquet_columns))
+    print("Payment dates missing:", source_missing)
+    print("Payment dates parse failed:", parse_failed)
+    print("Original PAY_DATE retained: Yes")
+    print("Parsed PAY_DATE column added: Yes")
     print("Personal identifier columns excluded.")
     print("Source files modified: No")
     print("Output file:", OUTPUT_FILE)
