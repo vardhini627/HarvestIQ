@@ -31,4 +31,10 @@
 A repository search found one occurrence of the `PAYMENT_ELAPSED_DAYS` definition. No `PRICE_GAP` definition was found.
 
 ### Pending Measure
-Price gap is pending availability and validation of the required Raver APMC market data and confirmation of the comparison formula. It has not been implemented or reported as complete.
+Price gap is pending because the available market dataset does not contain Raver APMC records.
+Market data verification:
+- Total market records checked: 290.
+- APMC Yawal records (including name variations): 276.
+- Jalgaon APMC records: 14.
+- Raver APMC records: 0.
+The available Yawal and Jalgaon records must not be substituted for Raver APMC data. The price-gap measure has not been implemented. It requires the correct Raver APMC dataset and confirmation of the comparison formula.
