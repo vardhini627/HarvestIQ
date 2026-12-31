@@ -37,4 +37,13 @@ Market data verification:
 - APMC Yawal records (including name variations): 276.
 - Jalgaon APMC records: 14.
 - Raver APMC records: 0.
-The available Yawal and Jalgaon records must not be substituted for Raver APMC data. The price-gap measure has not been implemented. It requires the correct Raver APMC dataset and confirmation of the comparison formula.
+Client decision D01 confirms Raver APMC as the primary market reference and Jalgaon APMC as the fallback only when Raver data is unavailable for the relevant date. Yawal records must not be used as a substitute.
+
+Jalgaon fallback verification:
+- All 14 records are for Banana, Local grade, Khandesh variety.
+- Date range: 11 December 2025 to 13 January 2026.
+- All 14 dates are unique; no duplicate dates were found.
+- Modal price is 300 for all 14 records.
+- Fallback prices must be matched only to their exact available dates. No price should be assumed for missing dates.
+
+The price-gap measure has not yet been implemented. It still requires the correct Raver dataset and confirmation of the comparison formula.

@@ -192,3 +192,58 @@ These remain open assumptions until the client confirms them in writing.
 - A03: Confirm or reject assigning anonymised IDs only to verified one-to-one party-code/name mappings.
 
 A01-A03 remain pending client decisions. The A04 proposed treatment remains pending written client approval. No unapproved assumption will be treated as a confirmed business rule.
+
+### Latest Client Follow-up – 29 December 2026, 9:05 PM
+
+#### AGM Delivery – Later Arrival Scenario
+
+- If both the complete official member master and required APMC data are received and validated on January 27, 2027, the proposed delivery commitment is February 5, 2027.
+- This allows seven working days after validation, excluding January 26, 2027.
+- Compared with the January 22 scenario (February 3 delivery), this is two calendar days later.
+- The actual delivery date will be calculated as seven working days after both required inputs are received and validated.
+- January 12 release remains unchanged.
+
+#### A04 – Explicit Project-Side Proposed Decision
+
+- Proposed treatment: Rs 3/kg applies only to rejected export fruit quantity, not to all pack-house quantity.
+- Deduct the cost once from the rejected fruit's same-day Local B price valuation.
+- The Rs 3/kg deduction has not been applied in the current SQL cleaning pipeline or current margin calculations.
+- No duplicate deduction has been made elsewhere in the current processing.
+- This remains subject to written client approval.
+
+#### Party-Code Multiple-Name Count – Direct Answer
+
+- 20 party codes are associated with multiple distinct names.
+- Exactly 189 procurement records associated with these codes will remain Needs Review for this issue.
+- Of these, 174 records also have reverse ambiguity.
+- 15 records have only the multiple-names-for-one-code issue.
+- The separate name-only ambiguity category contains 2,535 records and is not included in the 189-record count.
+
+#### A01–A03 – Client Decisions Requested
+
+- A01: Confirm or reject the proposed rate interpretation and BRD conversion rules.
+- A02: Confirm or reject preserving original payment dates and flagging missing or payment-before-transaction dates without automatic correction.
+- A03: Confirm or reject assigning anonymised IDs only to verified one-to-one party-code/name mappings.
+
+All four items remain subject to the relevant client confirmation. No unapproved assumption will be treated as a confirmed business rule.
+
+
+
+### Latest Client Response - 31 December 2026
+
+#### Price Comparison Rules - OPEN Pending Written Confirmation
+
+The client provided agreement with the proposed calculation logic but explicitly instructed that all four rules remain OPEN until confirmation in writing.
+
+- P01 - Pack-house weighted average: Total transaction amount divided by total quantity in Qtl. Status: OPEN.
+- P02 - APMC reference: Use Raver APMC Modal Price first; use Jalgaon APMC Modal Price only when Raver data is unavailable for that date. Status: OPEN.
+- P03 - Price gap: Pack-house weighted average minus APMC Modal Price. Status: OPEN.
+- P04 - Units: Convert both prices to Rs/Qtl before calculating the difference. Status: OPEN.
+
+#### Existing Pending Decisions
+
+- A01 - Rate interpretation and BRD conversion rules: OPEN.
+- A02 - Payment-date preservation and exception handling: OPEN.
+- A03 - Anonymised party ID mapping rules: OPEN.
+
+No price-gap calculation will be implemented as an approved business rule until written client confirmation is received.
