@@ -400,7 +400,7 @@ A01–A03 remained pending client decisions in the 29 December correspondence.
 
 
 
-\*\*Status precedence:\*\* This client response supersedes earlier proposed assumptions and delivery scenarios wherever their status differs.
+**Status precedence:** This client response supersedes earlier proposed assumptions and delivery scenarios wherever their status differs.
 
 
 
