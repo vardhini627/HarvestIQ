@@ -459,3 +459,39 @@ All four price rules remain OPEN until written confirmation.
 The AGM statement is NOT ACCEPTED yet.
 
 No open decision will be treated as approved until written confirmation is received.
+
+## 9. Latest Client Response - 1 January 2027
+
+### 9.1 Client Confirmation on Available Market Data
+
+- The client confirmed that the team should work with the twelve monthly registers covering December 2025 to November 2026.
+- The client has no additional historical price or arrivals data for Raver APMC or Jalgaon APMC.
+- Do not request additional historical registers from the client.
+- Use only market data that can be reliably sourced.
+- Record all unavailable market data and source limitations in this decision log.
+
+### 9.2 Market Data Source Investigation
+
+- Agmarknet: Website access error encountered during the team's attempt.
+- Data.gov.in: Variety-wise Daily Market Prices data downloaded for the selected period. The dataset provides price information but does not contain daily arrivals quantity.
+- MSAMB app: A test for Banana at Raver APMC for 1 January 2027 returned "No data available".
+- Raver APMC historical price and arrivals coverage remains unresolved.
+- Complete daily price and arrivals coverage for both Raver and Jalgaon has not been established.
+- Do not substitute Yawal or Raver (Sauda) records for Raver APMC without client confirmation.
+
+### 9.3 Current Status and Impact
+
+- Market data availability: OPEN - source coverage gap.
+- Continue using verified available market records.
+- Do not fabricate missing prices or arrivals quantities.
+- Do not treat unavailable records as zero.
+- Preserve raw downloaded files unchanged and record their storage locations.
+- The AGM statement remains NOT ACCEPTED.
+
+### 9.4 Existing Client Decisions - Status Unchanged
+
+- A01, A02 and A03: OPEN.
+- P01, P02, P03 and P04: OPEN.
+- A04: SETTLED.
+- 189-record count: SETTLED.
+- Delivery rule: SETTLED - 7 working days after both required inputs are validated.
